@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanrio Magic World 🌈✨</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Nueva sección de video independiente -->
+<section id="¡Mira nuestros peluches en acción" class="seccion-video-kawaii">
+  
+  <h2 class="titulo-seccion-video">✨ ¡Mira nuestros peluches en acción! ✨</h2>
+  <p class="subtitulo-seccion-video">¡Unboxing, magia y mucha ternura en un solo lugar!</p>
+
+  <!-- El contenedor de la televisión retro que armamos antes -->
+  <div class="tele-kawaii-contenedor">
+    <div class="orejitas">🎀 🎀</div>
+    
+    <div class="tele-pantalla">
+      <video id="mi-video-kawaii" controls poster="https://giphy.com/stickers/sanrioinc-whistle-cinnamoroll-sanriocharacterranking-o7IzLgYnRqjAKBUEmL">
+        <source src="video/ytdown-youtube-media-ftny3e1n-k-001-1080p_iTYftUdo.mp4" type="video/mp4">
+        Tu navegador no soporta video.
+      </video>
+    </div>
+
+
+
+</section>
+
+
+<div class="reproductor-kawaii">
+  <!-- El botón con el emoji interactivo -->
+  <button id="boton-emoji">⭐</button>
+  
+  <div class="info-audio">
+    <span class="titulo-musica">Listen!</span>
+    <div class="barra-progreso-fondo">
+      <div id="progreso" class="barra-progreso-activa"></div>
+    </div>
+  </div>
+
+  <!-- Tu archivo MP3 oculto -->
+  <audio id="audio-kawaii" src="audio/audio.mp3"></audio>
+</div>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Sanrio Magic</div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#amigos">Amigos</a></li>
+                <li><a href="#¡Mira nuestros peluches en acción">¡Mira nuestros peluches en acción</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+
+
+            </ul>
+            <div class="carrito-container">
+                <button class="btn-carrito" id="btn-carrito">
+                    <i class="fas fa-paw"></i>
+                    <span class="carrito-contador" id="carrito-contador">0</span>
+                </button>
+                <div class="carrito-panel" id="carrito-panel">
+                    <h3>🧸 Mi Carrito Mágico</h3>
+                    <div class="carrito-items" id="carrito-items">
+                        <p class="carrito-vacio">¡Aún no hay peluches! Añade algunos con amor 💖</p>
+                    </div>
+                    <div class="carrito-total" id="carrito-total"></div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <h1 class="animate-pop">¡Explora la Magia Pastel! 🍭</h1>
+                <p>Descubre un universo de suavidad con Hello Kitty y sus amigos. ¡Cada peluche es un abrazo mágico!</p>
+                <a href="#catalogo" class="btn-primary">¡Quiero un abrazo! 🧸✨</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://media4.giphy.com/media/o7IzLgYnRqjAKBUEmL/giphy.webp" alt="Cinnamoroll" class="floating-plush">
+            </div>
+        </section>
+
+        <section id="amigos" class="products">
+            <h2 class="section-title">Colección Arcoíris Soft 🌈</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="card-img">
+                        <img src="images/hellokitty.jpg" alt="Hello Kitty">
+                    </div>
+                    <div class="card-info">
+                        <h3>Hello Kitty</h3>
+                        <p class="price">$38.00</p>
+                        <button class="btn-buy">Añadir con Amor 💖</button>
+                    </div>
+                </div>
+
+                <!-- My Melody -->
+                <div class="product-card">
+                    <div class="card-img">
+                        <img src="images/Nakayoshi pajamas.webp" alt="My Melody">
+                    </div>
+                    <div class="card-info">
+                        <h3>My Melody Sweet</h3>
+                        <p class="price">$38.00</p>
+                        <button class="btn-buy">Añadir con Amor 💖</button>
+                    </div>
+                </div>
+
+                <!-- Cinnamoroll -->
+                <div class="product-card">
+                    <div class="card-img">
+                        <img src="images/｡ﾟ୨୧_⋅ ｡ﾟ.jpg" alt="Cinnamoroll">
+                    </div>
+                    <div class="card-info">
+                        <h3>Cinnamoroll Fluffy</h3>
+                        <p class="price">$38.00</p>
+                        <button class="btn-buy">Añadir con Amor 💖</button>
+                    </div>
+                </div>
+
+                <!-- Kuromi -->
+                <div class="product-card">
+                    <div class="card-img">
+                        <img src="images/1688918605777739.jpg" alt="Kuromi">
+                    </div>
+                    <div class="card-info">
+                        <h3>Kuromi</h3>
+                        <p class="price">$25.00</p>
+                        <button class="btn-buy">Añadir con Amor 💖</button>
+                    </div>
+                </div>
+
+                <!-- Pochacco -->
+                <div class="product-card">
+                    <div class="card-img">
+                        <img src="images/31666003621803679.jpg" alt="Pochacco">
+                    </div>
+                    <div class="card-info">
+                        <h3>Pochacco</h3>
+                        <p class="price">$28.00</p>
+                        <button class="btn-buy">Añadir con Amor 💖</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="contact">
+            <div class="contact-container">
+                <h2 class="section-title">Carta de Amistad 💌</h2>
+                <form id="contact-form">
+                    <input type="text" placeholder="Tu nombre mágico" required>
+                    <input type="email" placeholder="Tu correo de hada" required>
+                    <textarea placeholder="Cuéntanos un secreto o qué peluche deseas..." rows="4" required></textarea>
+                    <button type="submit" class="btn-primary">Enviar Magia ✨</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Hecho con mucha brillantina y amor 💖 Sanrio Magic Shop 2026</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

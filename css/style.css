@@ -1,0 +1,724 @@
+/* Reset y Variables Mejoradas */
+:root {
+    --rosa-pastel: #ffdeeb;
+    --celeste-pastel: #d1f2ff;
+    --lila-pastel: #e9d8ff;
+    --amarillo-pastel: #fff9c4;
+    --verde-pastel: #e0f2f1;
+    --blanco-puro: #ffffff;
+    --texto-oscuro: #6d6d6d;
+    --rosa-vibrante: #ff99cc;
+    --lila-vibrante: #b39ddb;
+    --celeste-vibrante: #81d4fa;
+    --sombra-kawaii: 0 10px 25px rgba(255, 182, 193, 0.3);
+    --fuente-tierna: 'Quicksand', sans-serif;
+    --fuente-logo: 'Pacifico', cursive;
+}
+
+body {
+    font-family: var(--fuente-tierna);
+    background-color: #fff;
+    color: var(--texto-oscuro);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Video de Fondo */
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    object-fit: cover;
+    opacity: 0.3; /* Muy suave para no distraer */
+}
+
+/* Fondo de Partículas Animadas */
+.floating-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.particle {
+    position: absolute;
+    pointer-events: none;
+    animation: floatUp 8s linear infinite;
+    filter: drop-shadow(0 0 5px white);
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(110vh) translateX(0) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.8; }
+    80% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) translateX(50px) rotate(360deg); opacity: 0; }
+}
+
+/* Header Estilizado */
+header {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 1.2rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 3px dashed var(--rosa-pastel);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--fuente-logo);
+    font-size: 2rem;
+    color: var(--rosa-vibrante);
+    text-shadow: 2px 2px 0px white, 4px 4px 0px var(--celeste-pastel);
+    animation: rainbowText 5s infinite;
+}
+
+@keyframes rainbowText {
+    0%, 100% { color: var(--rosa-vibrante); }
+    33% { color: var(--lila-vibrante); }
+    66% { color: var(--celeste-vibrante); }
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 2.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--texto-oscuro);
+    font-weight: 700;
+    font-size: 1.1rem;
+    position: relative;
+    transition: all 0.3s;
+}
+
+.nav-links a::after {
+    content: '🐾';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--rosa-vibrante);
+    transform: scale(1.1);
+}
+
+.nav-links a:hover::after {
+    opacity: 1;
+    bottom: -15px;
+}
+
+/* Hero Section Vibrante */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6rem 10%;
+    min-height: 90vh;
+    position: relative;
+    background: radial-gradient(circle, rgba(255,222,235,0.8) 0%, rgba(209,242,255,0.5) 100%);
+}
+
+.hero-content {
+    max-width: 500px;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-family: var(--fuente-logo);
+    font-size: 3.5rem;
+    color: #fff;
+    text-shadow: 3px 3px 0 var(--rosa-vibrante), 6px 6px 0 var(--lila-pastel);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 1.2rem 3rem;
+    background: linear-gradient(45deg, var(--rosa-vibrante), var(--lila-vibrante));
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    box-shadow: 0 10px 20px rgba(255, 153, 204, 0.4);
+    border: 3px solid white;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-primary:hover {
+    transform: translateY(-5px) rotate(-2deg);
+    box-shadow: 0 15px 30px rgba(255, 153, 204, 0.6);
+}
+
+.hero-image {
+    position: relative;
+}
+
+.floating-plush {
+    width: 400px;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
+    animation: bounce 4s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(5deg); }
+}
+
+/* Tarjetas de Productos */
+.products {
+    padding: 6rem 5%;
+    background: #fff;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 3rem;
+}
+
+.product-card {
+    background: #fff;
+    border-radius: 30px;
+    padding: 1.5rem;
+    box-shadow: var(--sombra-kawaii);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 4px solid var(--verde-pastel);
+    position: relative;
+}
+
+.product-card:nth-child(2n) { border-color: var(--rosa-pastel); }
+.product-card:nth-child(3n) { border-color: var(--lila-pastel); }
+
+.product-card:hover {
+    transform: scale(1.05) translateY(-15px);
+    border-color: var(--rosa-vibrante);
+}
+
+.card-img {
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    height: 280px;
+    background: var(--verde-pastel);
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: 0.5s;
+}
+
+.product-card:hover .card-img img {
+    transform: scale(1.1) rotate(3deg);
+}
+
+.btn-buy {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 20px;
+    background: var(--celeste-pastel);
+    color: #555;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 1rem;
+}
+
+.btn-buy:hover {
+    background: var(--rosa-vibrante);
+    color: white;
+    letter-spacing: 2px;
+}
+
+/* Sección de Audio */
+.audio-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1001;
+    background: white;
+    padding: 10px;
+    border-radius: 50%;
+    box-shadow: var(--sombra-kawaii);
+    cursor: pointer;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    border: 3px solid var(--rosa-vibrante);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero { flex-direction: column; text-align: center; padding-top: 2rem; }
+    .hero-image img { width: 280px; margin-top: 2rem; }
+    .hero-content h1 { font-size: 2.5rem; }
+    .nav-links { display: none; }
+}
+
+/* CARRITO DE COMPRAS KAWAII */
+.carrito-container {
+    position: relative;
+}
+
+.btn-carrito {
+    position: relative;
+    background: linear-gradient(135deg, var(--rosa-vibrante), var(--lila-vibrante));
+    border: 3px solid white;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(255, 153, 204, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-carrito:hover {
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 8px 20px rgba(255, 153, 204, 0.6);
+}
+
+.carrito-contador {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #ff6b9d;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    border: 2px solid white;
+}
+
+.carrito-panel {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(255, 153, 204, 0.3);
+    width: 350px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 1.5rem;
+    border: 3px solid var(--rosa-pastel);
+    z-index: 1002;
+    display: none;
+    animation: slideInPanel 0.3s ease-out;
+}
+
+.carrito-panel.active {
+    display: block;
+}
+
+@keyframes slideInPanel {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.carrito-panel h3 {
+    color: var(--rosa-vibrante);
+    margin: 0 0 1rem 0;
+    font-size: 1.3rem;
+    border-bottom: 2px dashed var(--rosa-pastel);
+    padding-bottom: 0.8rem;
+}
+
+.carrito-items {
+    margin: 1rem 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.carrito-item {
+    background: var(--verde-pastel);
+    padding: 1rem;
+    border-radius: 15px;
+    margin-bottom: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid var(--celeste-pastel);
+}
+
+.carrito-item-nombre {
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    flex: 1;
+}
+
+.carrito-item-precio {
+    color: var(--rosa-vibrante);
+    font-weight: 800;
+    margin-right: 1rem;
+}
+
+.carrito-item-cantidad {
+    background: white;
+    border: 2px solid var(--rosa-pastel);
+    border-radius: 10px;
+    padding: 0.3rem 0.6rem;
+    font-weight: 700;
+    color: var(--rosa-vibrante);
+}
+
+.carrito-item-eliminar {
+    background: #ffb7ce;
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    font-weight: 800;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 0.5rem;
+}
+
+.carrito-item-eliminar:hover {
+    background: #ff6b9d;
+    transform: scale(1.15) rotate(-90deg);
+    box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+}
+
+.carrito-vacio {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    padding: 2rem 1rem;
+}
+
+.carrito-total {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 2px dashed var(--rosa-pastel);
+    text-align: right;
+    font-weight: 800;
+    color: var(--rosa-vibrante);
+    font-size: 1.2rem;
+}
+
+/* NOTIFICACIÓN TOAST KAWAII */
+.toast-notification {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #ffb7ce 0%, #ff99cc 100%);
+    color: white;
+    padding: 1.5rem 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255, 153, 204, 0.4);
+    font-weight: 700;
+    font-size: 1.1rem;
+    z-index: 10000;
+    animation: slideInToast 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), slideOutToast 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 3.5s forwards;
+    border: 3px solid white;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+@keyframes slideInToast {
+    from {
+        transform: translateX(500px) rotate(-10deg);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutToast {
+    from {
+        transform: translateX(0) rotate(0deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(500px) rotate(-10deg);
+        opacity: 0;
+    }
+}
+
+.reproductor-kawaii {
+  background-color: #ffe3ed; /* Rosa pastel */
+  border: 4px solid #ffb7ce; /* Borde rosa más oscuro */
+  border-radius: 25px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 320px;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+  box-shadow: 0 8px 0 #ffb7ce; /* Efecto 3D estilo anime */
+}
+
+#boton-emoji {
+  background: #fff0f5;
+  border: 3px solid #ffb7ce;
+  font-size: 2rem;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+/* Efecto al pasar el mouse por el emoji */
+#boton-emoji:hover {
+  transform: scale(1.1) rotate(5deg);
+  background-color: #ffffff;
+}
+
+.info-audio {
+  flex-grow: 1;
+}
+
+.titulo-musica {
+  color: #a84a63;
+  font-size: 0.9rem;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* Barra de progreso estilo pastilla */
+.barra-progreso-fondo {
+  background-color: #ffffff;
+  height: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #ffb7ce;
+}
+
+.barra-progreso-activa {
+  background-color: #ff8da1; /* Color del progreso */
+  height: 100%;
+  width: 0%; /* Empieza en cero */
+  transition: width 0.1s linear;
+}
+
+/* Animación de rebote cuando la música está sonando */
+@keyframes reboteKawaii {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.reproduciendo {
+  animation: reboteKawaii 0.8s infinite ease-in-out;
+}
+/* Contenedor principal de la sección */
+.seccion-video-kawaii {
+  padding: 60px 20px;
+  background-color: #ffffff; /* Fondo blanco para contrastar con el degradado de arriba */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centra horizontalmente todo el contenido */
+  text-align: center;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+}
+
+/* Títulos con estilo tierno */
+.titulo-seccion-video {
+  color: #ff7ba4; /* Rosa vibrante de Sanrio */
+  font-size: 2.2rem;
+  margin-bottom: 5px;
+  text-shadow: 2px 2px 0px #ffe3ed;
+}
+
+.subtitulo-seccion-video {
+  color: #7b8fa3; /* Gris azulado suave */
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+}
+
+/* El marco de la televisión (Centrado con 'margin: 0 auto') */
+.tele-kawaii-contenedor {
+  background-color: #ffe3ed; /* Rosa pastel de tu paleta */
+  border: 5px solid #ffb7ce;
+  border-radius: 35px;
+  padding: 20px;
+  width: 100%;
+  max-width: 650px; /* Tamaño ideal para que no rompa el diseño */
+  box-shadow: 0 10px 0 #ffb7ce;
+  position: relative;
+  margin: 0 auto; /* Magia para centrar bloques HTML */
+}
+
+/* Decoraciones superiores (Orejitas/Moños) */
+.orejitas {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  letter-spacing: 60px; /* Espacio para que queden en las esquinas */
+}
+
+/* Pantalla de la TV */
+.tele-pantalla {
+  background-color: #1a1a1a;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid #ffb7ce;
+  display: flex;
+}
+
+/* El elemento de video adaptativo */
+#mi-video-kawaii {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Botones decorativos de abajo */
+.tele-controles {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 15px;
+}
+
+.boton-tele {
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.boton-tele:hover {
+  transform: scale(1.3) rotate(10deg);
+}
+/* Selecciona tus campos de texto actuales */
+input[type="text"], 
+textarea {
+  background-color: #ffffff;
+  border: 2px solid #ffcbdc; /* Rosa pastel suave */
+  border-radius: 15px; /* Bordes redondeados tipo nube */
+  padding: 10px 15px;
+  font-family: 'Comic Sans MS', sans-serif; /* Mantiene la estética tierna */
+  color: #7b8fa3;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+/* Cuando el usuario hace clic para escribir */
+input[type="text"]:focus, 
+textarea:focus {
+  border-color: #ff7ba4; /* Se vuelve rosa Sanrio vibrante */
+  box-shadow: 0 0 8px #ffe3ed; /* Brillo suave alrededor */
+  transform: translateY(-1px); /* Pequeño levante visual */
+}
+/* Selecciona TODOS tus campos de texto, incluyendo el de correo */
+input[type="text"], 
+input[type="email"], 
+textarea {
+  background-color: #ffffff;
+  border: 2px solid #ffcbdc; /* Rosa pastel suave */
+  border-radius: 15px; /* Aquí le damos las curvas tiernas */
+  padding: 10px 15px;
+  font-family: 'Comic Sans MS', sans-serif;
+  color: #7b8fa3;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+/* Efecto cuando haces clic para escribir en cualquiera de ellos */
+input[type="text"]:focus, 
+input[type="email"]:focus, 
+textarea:focus {
+  border-color: #ff7ba4; /* El borde se vuelve rosa Sanrio */
+  box-shadow: 0 0 8px #ffe3ed; /* Brillo mágico alrededor */
+  transform: translateY(-1px);
+}
+
+/* Contenedor temporal de la estrella */
+.estrella-magica {
+  position: absolute;
+  pointer-events: none; /* Evita que estorbe al hacer clic */
+  font-size: 1.5rem;
+  z-index: 9999;
+  animation: dispersarEstrella 0.8s ease-out forwards;
+}
+
+/* Animación de movimiento y desaparición */
+@keyframes dispersarEstrella {
+  0% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    /* La estrella se moverá usando las variables dinámicas de JS */
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(0) rotate(360deg);
+    opacity: 0;
+  }
+}
+.estrella-magica {
+  position: absolute;
+  pointer-events: none;
+  font-size: 1.8rem; /* La hacemos un poquito más grande para verla bien */
+  z-index: 999999 !important; /* Forzamos a que esté al frente */
+  animation: dispersarEstrella 0.8s ease-out forwards;
+}
